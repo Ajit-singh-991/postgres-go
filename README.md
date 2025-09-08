@@ -28,20 +28,14 @@
 ## ✨ Features
 
 ### Core Features
-- 🚀 **RESTful API Endpoints** - Comprehensive CRUD operations for stock management
-- 🔄 **Real-time Updates** - Instant stock price updates and notifications
-- 🔐 **Secure Authentication** - JWT-based authentication system
-- 📊 **Data Validation** - Robust input validation and error handling
-- 🎯 **High Performance** - Optimized database queries and caching
+- 🚀 **RESTful API Endpoints** - Basic CRUD operations for stock management
+- � **Stock Data Management** - Store and retrieve stock information
+- 🎯 **Simple Architecture** - Clean and straightforward code structure
 
 ### Technical Features
-- 🛡️ **PostgreSQL Integration** - Robust data persistence with GORM
-- 📦 **Modular Architecture** - Clean and maintainable code structure
-- 🔄 **Database Migrations** - Version-controlled schema management
-- 🌐 **Middleware Support** - Extensible request processing pipeline
-- 📝 **OpenAPI Documentation** - Auto-generated API documentation
-- 🧪 **Comprehensive Testing** - Unit and integration tests
-- 🔍 **Request Logging** - Detailed activity monitoring
+- 🛡️ **PostgreSQL Integration** - Database persistence with GORM
+- 📦 **Modular Structure** - Organized code with separate packages
+- 🌐 **Basic Routing** - HTTP endpoint handling with Gorilla Mux
 
 ## 🎯 Demo
 
@@ -141,28 +135,16 @@ postgres-go/
    ```
    The server will start on [http://localhost:8080](http://localhost:8080) 🎉
 
-## 📝 API Reference
+## 📝 API Endpoints
 
-### 🔐 Authentication
-```http
-POST /api/auth/register
-POST /api/auth/login
-POST /api/auth/refresh
-```
+### Stock Management
 
-### 📊 Stock Management
-
-<details>
-<summary>View all stock endpoints</summary>
+The API provides basic CRUD operations for managing stock information:
 
 #### Get All Stocks
 ```http
 GET /api/stocks
 ```
-<table>
-<tr><td>Header</td><td>Type</td><td>Description</td></tr>
-<tr><td>Authorization</td><td>string</td><td>JWT token</td></tr>
-</table>
 
 #### Get Single Stock
 ```http
@@ -173,6 +155,7 @@ GET /api/stocks/{id}
 ```http
 POST /api/stocks
 ```
+Example request body:
 ```json
 {
     "name": "AAPL",
@@ -190,51 +173,16 @@ PUT /api/stocks/{id}
 ```http
 DELETE /api/stocks/{id}
 ```
-</details>
 
-### Response Examples
-
-<details>
-<summary>Successful Response</summary>
+### Response Format
 
 ```json
 {
-    "status": "success",
-    "data": {
-        "id": 1,
-        "name": "AAPL",
-        "company": "Apple Inc.",
-        "price": 150.50,
-        "created_at": "2025-09-08T10:00:00Z",
-        "updated_at": "2025-09-08T10:00:00Z"
-    }
+    "name": "AAPL",
+    "company": "Apple Inc.",
+    "price": 150.50
 }
 ```
-</details>
-
-<details>
-<summary>Error Response</summary>
-
-```json
-{
-    "status": "error",
-    "message": "Stock not found",
-    "code": "NOT_FOUND",
-    "timestamp": "2025-09-08T10:00:00Z"
-}
-```
-</details>
-
-### Status Codes
-
-| Status Code | Description |
-| :--- | :--- |
-| 200 | `OK` - Request successful |
-| 201 | `CREATED` - Resource created |
-| 400 | `BAD REQUEST` - Invalid request |
-| 401 | `UNAUTHORIZED` - Invalid authentication |
-| 404 | `NOT FOUND` - Resource not found |
-| 500 | `INTERNAL SERVER ERROR` - Server error |
 
 ## 🔄 Data Model
 
