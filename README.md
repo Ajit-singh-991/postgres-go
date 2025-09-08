@@ -92,140 +92,54 @@ Explore our interactive API documentation: [API Docs](https://postgres-go-demo.h
 - **GORM** - Powerful ORM for elegant database operations
 - **Gorilla Mux** - Feature-rich HTTP router
 
-### Development Tools
-- **Docker** - Containerization and deployment
-- **Swagger** - API documentation
-- **JWT** - Authentication
-- **GoMock** - Testing framework
-
 ## 📁 Project Structure
 
-<details>
-<summary>Click to expand project tree</summary>
-
-```bash
+```
 postgres-go/
-├── 📂 api/           # API layer
-│   ├── 📄 routes.go      # Route definitions
-│   └── 📄 handlers.go    # Request handlers
-├── 📂 config/        # Configuration
-│   └── 📄 config.go      # App configuration
-├── 📂 db/           # Database
-│   ├── 📄 init.sql       # Database initialization
-│   └── 📄 migrate.sql    # Database migrations
-├── 📂 docs/         # Documentation
-│   ├── 📂 assets/        # Images and assets
-│   └── 📄 api.yaml       # OpenAPI specification
-├── 📂 middleware/   # Middleware components
-│   └── 📄 handlers.go    # Request handlers
-├── 📂 models/       # Data models
-│   └── 📄 models.go      # Database models
-├── 📂 router/       # Routing
-│   └── 📄 router.go      # Route setup
-├── 📂 tests/        # Testing
-│   └── 📄 api_test.go    # API tests
-├── 📂 utils/        # Utilities
-│   └── 📄 helpers.go     # Helper functions
-├── 📄 main.go       # Entry point
-├── 📄 Dockerfile    # Docker configuration
-├── 📄 go.mod        # Go modules
-└── 📄 go.sum        # Module checksums
+├── db/
+│   ├── init.sql       # Database initialization
+│   └── migrate.sql    # Database migrations
+├── middleware/
+│   └── handlers.go    # Request handlers
+├── models/
+│   └── models.go      # Data models
+├── router/
+│   └── router.go      # Route definitions
+├── main.go           # Application entry point
+├── go.mod            # Go module file
+└── go.sum            # Go module checksum
 ```
 
-</details>
-
 ### Key Components
-- **API Layer**: Handles HTTP requests and responses
-- **Config**: Application configuration management
-- **Database**: SQL scripts and migrations
-- **Middleware**: Request processing pipeline
-- **Models**: Data structure definitions
-- **Utils**: Helper functions and utilities
+- **Database (db/)**: Contains SQL scripts for database setup and migrations
+- **Middleware**: Handles request processing and business logic
+- **Models**: Defines data structures and database models
+- **Router**: Sets up API routes and endpoints
+- **Main**: Application entry point and server setup
 
 ## 🚀 Getting Started
 
-### Quick Start
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/Ajit-singh-991/postgres-go.git
+   cd postgres-go
+   ```
 
-<details>
-<summary>1. 📥 Clone the repository</summary>
+2. **Set up PostgreSQL**
+   - Create a new PostgreSQL database
+   - Run the initialization script from `db/init.sql`
+   - Run the migration script from `db/migrate.sql`
 
-```bash
-git clone https://github.com/Ajit-singh-991/postgres-go.git
-cd postgres-go
-```
-</details>
+3. **Install dependencies**
+   ```bash
+   go mod download
+   ```
 
-<details>
-<summary>2. 🐘 Set up PostgreSQL</summary>
-
-```bash
-# Create database
-createdb postgres_go_db
-
-# Run migrations
-psql postgres_go_db < db/init.sql
-psql postgres_go_db < db/migrate.sql
-```
-</details>
-
-<details>
-<summary>3. ⚙️ Configure environment</summary>
-
-```bash
-# Copy example environment file
-cp .env.example .env
-
-# Edit with your settings
-nano .env
-```
-
-Example `.env` configuration:
-```env
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=postgres_go_db
-DB_USER=postgres
-DB_PASSWORD=your_password
-JWT_SECRET=your_secret_key
-```
-</details>
-
-<details>
-<summary>4. 📦 Install dependencies</summary>
-
-```bash
-go mod download
-go mod verify
-```
-</details>
-
-<details>
-<summary>5. 🏃‍♂️ Run the application</summary>
-
-```bash
-# Development mode
-go run main.go
-
-# Or with hot reload
-air
-
-# Or using Docker
-docker-compose up
-```
-</details>
-
-### 🐳 Docker Setup
-
-```bash
-# Build and run with Docker
-docker build -t postgres-go .
-docker run -p 8080:8080 postgres-go
-
-# Or using docker-compose
-docker-compose up --build
-```
-
-The server will start on [http://localhost:8080](http://localhost:8080) 🎉
+4. **Run the application**
+   ```bash
+   go run main.go
+   ```
+   The server will start on [http://localhost:8080](http://localhost:8080) 🎉
 
 ## 📝 API Reference
 
